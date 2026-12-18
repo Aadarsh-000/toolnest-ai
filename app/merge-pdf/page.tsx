@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -13,7 +12,9 @@ export default function MergePDF() {
     if (!selectedFiles) return;
 
     const pdfFiles = Array.from(selectedFiles).filter(
-      (file) => file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")
+      (file) =>
+        file.type === "application/pdf" ||
+        file.name.toLowerCase().endsWith(".pdf"),
     );
 
     if (pdfFiles.length < 2) {
@@ -38,18 +39,18 @@ export default function MergePDF() {
         const bytes = await file.arrayBuffer();
         const pdf = await PDFDocument.load(bytes);
 
-        const pages = await mergedPdf.copyPages(
-          pdf,
-          pdf.getPageIndices()
-        );
+        const pages = await mergedPdf.copyPages(pdf, pdf.getPageIndices());
 
         pages.forEach((page) => mergedPdf.addPage(page));
       }
 
       const mergedBytes = await mergedPdf.save();
-      const blob = new Blob([mergedBytes], {
-        type: "application/pdf",
-      });
+      const blob = new Blob(
+        [new Uint8Array(mergedBytes).buffer as ArrayBuffer],
+        {
+          type: "application/pdf",
+        },
+      );
 
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -84,9 +85,7 @@ export default function MergePDF() {
         <div className="rounded-2xl border border-white/10 bg-[#101827] p-6">
           <label className="flex cursor-pointer flex-col items-center rounded-xl border-2 border-dashed border-cyan-400/40 p-10 text-center">
             <span className="text-4xl">📚</span>
-            <span className="mt-4 font-semibold">
-              Select PDF Files
-            </span>
+            <span className="mt-4 font-semibold">Select PDF Files</span>
             <span className="mt-2 text-sm text-gray-400">
               Select at least 2 PDF documents
             </span>
@@ -128,9 +127,7 @@ export default function MergePDF() {
           )}
 
           {message && (
-            <p className="mt-5 text-center text-sm text-green-400">
-              {message}
-            </p>
+            <p className="mt-5 text-center text-sm text-green-400">{message}</p>
           )}
         </div>
 
